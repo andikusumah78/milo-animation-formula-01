@@ -28,6 +28,9 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     data = ENTRY.encode("utf-8")
+    # Gate: the scorer only accepts UTF-8 text of 1-1000 characters.
+    if not 1 <= len(ENTRY) <= 1000:
+        raise SystemExit("entry text must be 1-1000 characters, got %d" % len(ENTRY))
     with open(path, "wb") as f:
         f.write(data)
 
